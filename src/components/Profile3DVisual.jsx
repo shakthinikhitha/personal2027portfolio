@@ -110,9 +110,9 @@ export default function Profile3DVisual() {
               {!imgError ? (
                 <img
                   src={PROFILE.avatarPath}
-                  alt="Stylized 3D illustrated software developer avatar representing Shakthi Nikhitha V"
+                  alt="Shakthi Nikhitha V — Aspiring Software Developer profile photograph"
                   onError={() => setImgError(true)}
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-top"
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-primary via-surface-dark to-primary-light">

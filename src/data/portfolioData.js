@@ -25,7 +25,7 @@ export const PROFILE = {
   phoneHref: 'tel:+917892026460',
   resumePath: '/resume/Shakthi-Nikhitha-V-Resume.pdf',
   resumeFileName: 'Shakthi-Nikhitha-V-Resume.pdf',
-  avatarPath: '/images/avatar-3d.jpg',
+  avatarPath: '/niki.jpeg',
   // Placeholder links until actual profile URLs are provided
   githubUrl: import.meta.env.VITE_GITHUB_URL || '',
   linkedinUrl: import.meta.env.VITE_LINKEDIN_URL || '',

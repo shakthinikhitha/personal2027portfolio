@@ -5,11 +5,11 @@ import { PROFILE } from '../data/portfolioData';
 /**
  * Interactive 3D-style profile visual stage featuring Midnight Blue, Electric Blue,
  * Soft Purple & Vibrant Red rim lighting, orbital 3D rings, mouse-tracked perspective
- * depth, and graceful image fallback.
+ * parallax across the card and floating badges, and gentle continuous badge float.
  */
 export default function Profile3DVisual() {
   const cardRef = useRef(null);
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, offsetX: 0, offsetY: 0 });
   const [imgError, setImgError] = useState(false);
 
   const handleMouseMove = (event) => {
@@ -30,11 +30,13 @@ export default function Profile3DVisual() {
     setTilt({
       rotateX: Number((-y * 12).toFixed(2)),
       rotateY: Number((x * 12).toFixed(2)),
+      offsetX: Number((x * 14).toFixed(2)),
+      offsetY: Number((y * 14).toFixed(2)),
     });
   };
 
   const handleMouseLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0 });
+    setTilt({ rotateX: 0, rotateY: 0, offsetX: 0, offsetY: 0 });
   };
 
   return (
@@ -65,7 +67,7 @@ export default function Profile3DVisual() {
           style={{
             transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
           }}
-          className="preserve-3d transition-transform duration-300 ease-out relative rounded-3xl p-[2px] bg-gradient-to-br from-electric/75 via-violetaccent/45 to-accent/80 shadow-glow"
+          className="preserve-3d transition-transform duration-300 ease-out will-change-transform relative rounded-3xl p-[2px] bg-gradient-to-br from-electric/75 via-violetaccent/45 to-accent/80 shadow-glow"
         >
           {/* Main 3D Card Body */}
           <div className="relative rounded-[22px] bg-gradient-to-b from-[#15214a] via-[#0f172a] to-[#0a1024] p-4 sm:p-5 overflow-hidden border border-white/10">
@@ -94,9 +96,14 @@ export default function Profile3DVisual() {
               aria-hidden="true"
             />
 
-            {/* Top Status Bar inside 3D Frame */}
-            <div className="relative z-10 flex items-center justify-between mb-3.5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] font-medium text-slate-100">
+            {/* Top Status Bar inside 3D Frame with subtle parallax + float */}
+            <div
+              style={{
+                transform: `translate3d(${(tilt.offsetX * 0.35).toFixed(2)}px, ${(tilt.offsetY * 0.35).toFixed(2)}px, 16px)`,
+              }}
+              className="relative z-10 flex items-center justify-between mb-3.5 transition-transform duration-300 ease-out will-change-transform"
+            >
+              <span className="animate-badge-float inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] font-medium text-slate-100">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
                 Open to Opportunities
               </span>
@@ -152,33 +159,41 @@ export default function Profile3DVisual() {
             </div>
           </div>
 
-          {/* Floating Dimensional Badge (Bottom Left) */}
+          {/* Floating Dimensional Badge (Bottom Left) — Parallax wrapper + Continuous Float */}
           <div
-            style={{ transform: 'translateZ(28px)' }}
-            className="hidden sm:flex items-center gap-2.5 absolute -left-6 bottom-14 px-3.5 py-2.5 rounded-xl bg-white/95 text-primary shadow-card border border-slate-200/80 backdrop-blur-md"
+            style={{
+              transform: `translate3d(${(tilt.offsetX * 0.9).toFixed(2)}px, ${(tilt.offsetY * 0.9).toFixed(2)}px, 34px)`,
+            }}
+            className="hidden sm:block absolute -left-6 bottom-14 transition-transform duration-300 ease-out will-change-transform"
           >
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent/15 to-rose-100 text-accent flex items-center justify-center">
-              <Sparkles className="w-4 h-4" aria-hidden="true" />
-            </span>
-            <div className="leading-tight">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">
-                Internship
-              </p>
-              <p className="text-xs font-bold text-primary">SraAI Enterprise</p>
+            <div className="animate-badge-float flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/95 text-primary shadow-card border border-slate-200/80 backdrop-blur-md">
+              <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent/15 to-rose-100 text-accent flex items-center justify-center">
+                <Sparkles className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <div className="leading-tight">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">
+                  Internship
+                </p>
+                <p className="text-xs font-bold text-primary">SraAI Enterprise</p>
+              </div>
             </div>
           </div>
 
-          {/* Floating Dimensional Badge (Top Right) */}
+          {/* Floating Dimensional Badge (Top Right) — Parallax wrapper + Continuous Float */}
           <div
-            style={{ transform: 'translateZ(24px)' }}
-            className="hidden sm:flex items-center gap-2 absolute -right-5 top-16 px-3 py-2 rounded-xl bg-surface-dark/90 text-white shadow-lg border border-electric/35 backdrop-blur-md"
+            style={{
+              transform: `translate3d(${(-tilt.offsetX * 0.75).toFixed(2)}px, ${(tilt.offsetY * 0.75).toFixed(2)}px, 28px)`,
+            }}
+            className="hidden sm:block absolute -right-5 top-16 transition-transform duration-300 ease-out will-change-transform"
           >
-            <span className="w-7 h-7 rounded-lg bg-electric/20 text-blue-300 flex items-center justify-center">
-              <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
-            </span>
-            <div className="leading-tight">
-              <p className="text-[10px] font-medium text-slate-300">Focus Stack</p>
-              <p className="text-xs font-semibold text-white">Full-Stack Web</p>
+            <div className="animate-badge-float-alt flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-dark/90 text-white shadow-lg border border-electric/35 backdrop-blur-md">
+              <span className="w-7 h-7 rounded-lg bg-electric/20 text-blue-300 flex items-center justify-center">
+                <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+              <div className="leading-tight">
+                <p className="text-[10px] font-medium text-slate-300">Focus Stack</p>
+                <p className="text-xs font-semibold text-white">Full-Stack Web</p>
+              </div>
             </div>
           </div>
         </div>

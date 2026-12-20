@@ -1,9 +1,6 @@
-import { useState } from 'react';
 import {
   ArrowRight,
   Download,
-  Github,
-  Linkedin,
   MapPin,
   GraduationCap,
   Briefcase,
@@ -12,15 +9,6 @@ import { PROFILE } from '../data/portfolioData';
 import Profile3DVisual from './Profile3DVisual';
 
 export default function HeroSection() {
-  const [linkNotice, setLinkNotice] = useState('');
-
-  const handlePlaceholderLink = (platform) => {
-    setLinkNotice(
-      `${platform} profile URL placeholder — update VITE_${platform.toUpperCase()}_URL or portfolioData.js once available.`
-    );
-    window.setTimeout(() => setLinkNotice(''), 4500);
-  };
-
   return (
     <section
       id="home"
@@ -100,7 +88,7 @@ export default function HeroSection() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-2">
               <a
                 href="#projects"
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-accent to-[#d62839] hover:from-[#eb4552] hover:to-accent text-white font-semibold text-sm sm:text-base shadow-lg shadow-accent/30 transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-accent to-[#d62839] hover:from-[#eb4552] hover:to-accent text-white font-semibold text-sm sm:text-base shadow-lg shadow-accent/30 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
               >
                 <span>View My Projects</span>
                 <ArrowRight
@@ -112,77 +100,11 @@ export default function HeroSection() {
               <a
                 href={PROFILE.resumePath}
                 download={PROFILE.resumeFileName}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-md text-white border border-white/20 hover:border-blue-300/40 font-semibold text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-md text-white border border-white/20 hover:border-blue-300/40 font-semibold text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
               >
                 <Download className="w-4 h-4 text-rose-300" aria-hidden="true" />
                 <span>Download Resume</span>
               </a>
-            </div>
-
-            {/* Social / Profile Links */}
-            <div className="pt-2 flex flex-col items-center lg:items-start gap-2">
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                {PROFILE.githubUrl ? (
-                  <a
-                    href={PROFILE.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Visit Shakthi Nikhitha V GitHub profile"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/15 border border-white/15 text-sm text-slate-200 transition-all hover:-translate-y-0.5"
-                  >
-                    <Github className="w-4 h-4" aria-hidden="true" />
-                    <span>GitHub</span>
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => handlePlaceholderLink('GitHub')}
-                    aria-label={PROFILE.githubPlaceholderLabel}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-dashed border-white/25 text-sm text-slate-300 transition-colors"
-                  >
-                    <Github className="w-4 h-4 text-slate-300" aria-hidden="true" />
-                    <span>GitHub</span>
-                    <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-rose-300">
-                      Pending
-                    </span>
-                  </button>
-                )}
-
-                {PROFILE.linkedinUrl ? (
-                  <a
-                    href={PROFILE.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Visit Shakthi Nikhitha V LinkedIn profile"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/15 border border-white/15 text-sm text-slate-200 transition-all hover:-translate-y-0.5"
-                  >
-                    <Linkedin className="w-4 h-4" aria-hidden="true" />
-                    <span>LinkedIn</span>
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => handlePlaceholderLink('LinkedIn')}
-                    aria-label={PROFILE.linkedinPlaceholderLabel}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-dashed border-white/25 text-sm text-slate-300 transition-colors"
-                  >
-                    <Linkedin className="w-4 h-4 text-slate-300" aria-hidden="true" />
-                    <span>LinkedIn</span>
-                    <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-rose-300">
-                      Pending
-                    </span>
-                  </button>
-                )}
-              </div>
-
-              {linkNotice && (
-                <p
-                  role="status"
-                  className="text-xs text-rose-200 bg-white/10 border border-rose-400/30 rounded-lg px-3 py-1.5"
-                >
-                  {linkNotice}
-                </p>
-              )}
             </div>
           </div>
 

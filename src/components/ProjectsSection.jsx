@@ -1,11 +1,8 @@
-import { useState } from 'react';
 import {
   Award,
   Building2,
   Check,
-  ExternalLink,
   FolderGit2,
-  Github,
   Lightbulb,
   Sparkles,
   UserCheck,
@@ -14,74 +11,6 @@ import { PROJECTS } from '../data/portfolioData';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import SectionHeader from './SectionHeader';
 import TiltCard from './TiltCard';
-
-function ProjectActionLinks({ project }) {
-  const [notice, setNotice] = useState('');
-
-  const showPlaceholderNotice = (label) => {
-    setNotice(
-      `${label} link placeholder for "${project.title}" — add the URL in src/data/portfolioData.js when ready.`
-    );
-    window.setTimeout(() => setNotice(''), 4500);
-  };
-
-  return (
-    <div className="space-y-2 pt-4 border-t border-slate-200/80">
-      <div className="flex flex-wrap items-center gap-3">
-        {project.githubUrl ? (
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-primary-light text-white text-xs sm:text-sm font-semibold transition-all hover:-translate-y-0.5"
-          >
-            <Github className="w-4 h-4" aria-hidden="true" />
-            <span>GitHub Repo</span>
-          </a>
-        ) : (
-          <button
-            type="button"
-            onClick={() => showPlaceholderNotice('GitHub repository')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white hover:bg-slate-100 text-primary text-xs sm:text-sm font-semibold border border-slate-200 transition-colors"
-          >
-            <Github className="w-4 h-4" aria-hidden="true" />
-            <span>GitHub Repo (Placeholder)</span>
-          </button>
-        )}
-
-        {project.liveUrl ? (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs sm:text-sm font-semibold transition-all hover:-translate-y-0.5"
-          >
-            <ExternalLink className="w-4 h-4" aria-hidden="true" />
-            <span>Live Demo</span>
-          </a>
-        ) : (
-          <button
-            type="button"
-            onClick={() => showPlaceholderNotice('Live demo')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white hover:bg-rose-50 text-accent text-xs sm:text-sm font-semibold border border-accent/30 transition-colors"
-          >
-            <ExternalLink className="w-4 h-4" aria-hidden="true" />
-            <span>Demo Unavailable</span>
-          </button>
-        )}
-      </div>
-
-      {notice && (
-        <p
-          role="status"
-          className="text-xs text-primary bg-primary/5 border border-primary/15 rounded-lg px-3 py-2"
-        >
-          {notice}
-        </p>
-      )}
-    </div>
-  );
-}
 
 export default function ProjectsSection() {
   const { ref, isVisible } = useRevealOnScroll();
@@ -217,17 +146,17 @@ export default function ProjectsSection() {
           </div>
         )}
 
-        {/* Academic Projects Grid with Interactive 3D Tilt */}
+        {/* Academic Projects Grid with Interactive 3D Tilt & Cursor Sheen */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {secondaryProjects.map((project, index) => (
-            <TiltCard key={project.id} maxTilt={5} className="reveal-stagger h-full">
+            <TiltCard key={project.id} maxTilt={6} sheen className="reveal-stagger h-full">
               <article
                 style={{ transitionDelay: `${index * 100}ms` }}
-                className="group relative h-full rounded-2xl p-[1px] bg-gradient-to-br from-slate-200 via-white to-electric/25 hover:from-electric/45 hover:via-violetaccent/35 hover:to-accent/45 shadow-card hover:shadow-card-hover transition-all duration-300"
+                className="group relative h-full rounded-2xl p-[1px] bg-gradient-to-br from-slate-200 via-white to-electric/25 hover:from-electric/60 hover:via-violetaccent/45 hover:to-accent/60 shadow-card hover:shadow-card-hover transition-all duration-300"
               >
-                <div className="relative h-full rounded-[15px] bg-surface-light/95 backdrop-blur-md p-6 sm:p-7 flex flex-col justify-between overflow-hidden">
+                <div className="relative h-full rounded-[15px] bg-surface-light/95 backdrop-blur-md p-6 flex flex-col justify-between overflow-hidden">
                   <div
-                    className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-electric to-accent"
+                    className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-electric to-accent opacity-90 group-hover:opacity-100 transition-opacity"
                     aria-hidden="true"
                   />
 
@@ -284,20 +213,16 @@ export default function ProjectsSection() {
                           ))}
                         </ul>
                       </div>
-
-                      <div className="p-4 rounded-xl bg-gradient-to-r from-primary/[0.04] to-electric/[0.05] border border-primary/15">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1">
-                          My Contribution
-                        </p>
-                        <p className="text-sm text-slate-700 leading-relaxed">
-                          {project.contribution}
-                        </p>
-                      </div>
                     </div>
                   </div>
 
-                  <div className="mt-6">
-                    <ProjectActionLinks project={project} />
+                  <div className="mt-5 p-4 rounded-xl bg-gradient-to-r from-primary/[0.04] to-electric/[0.05] border border-primary/15">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1">
+                      My Contribution
+                    </p>
+                    <p className="text-sm text-slate-700 leading-relaxed">
+                      {project.contribution}
+                    </p>
                   </div>
                 </div>
               </article>

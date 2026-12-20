@@ -49,30 +49,63 @@
   }
 }
 
-/* Subtle section reveal transitions */
+/* Gentle continuous floating idle animations for hero 3D badges */
+@keyframes badgeFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes badgeFloatAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+.animate-badge-float {
+  animation: badgeFloat 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-badge-float-alt {
+  animation: badgeFloatAlt 5.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle 3D section reveal transitions */
 .reveal-section {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: perspective(1000px) translateY(22px) rotateX(5deg);
+  transform-origin: center top;
+  will-change: opacity, transform;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-section.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: perspective(1000px) translateY(0) rotateX(0deg);
 }
 
-/* Staggered children inside visible sections */
+/* Staggered 3D children inside visible sections */
 .reveal-stagger {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: perspective(900px) translateY(18px) rotateX(7deg);
+  transform-origin: center top;
+  will-change: opacity, transform;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .is-visible .reveal-stagger {
   opacity: 1;
-  transform: translateY(0);
+  transform: perspective(900px) translateY(0) rotateX(0deg);
 }
 
 /* Animated accent underline */
@@ -97,6 +130,7 @@
     opacity: 1;
     transform: none;
     transition: none;
+    will-change: auto;
   }
 
   .accent-underline {
@@ -108,7 +142,9 @@
   .animate-float-reverse,
   .animate-pulse-soft,
   .animate-spin-slow,
-  .animate-gradient-pan {
+  .animate-gradient-pan,
+  .animate-badge-float,
+  .animate-badge-float-alt {
     animation: none !important;
   }
 }
